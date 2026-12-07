@@ -9,7 +9,6 @@ const statusInput = document.querySelector("#course-status");
 
 courseForm.addEventListener("submit", function (event) {
   event.preventDefault();
-  console.log("form-terkirim");
 
   const courses = {
     code: codeInput.value,
@@ -17,12 +16,77 @@ courseForm.addEventListener("submit", function (event) {
     credits: Number(creditsInput.value),
     semester: Number(semesterInput.value),
     status: statusInput.value,
+    isTaken: false,
+    isPassed: false
   };
 
-  const totalSKS = courses.credits + 3;
-  console.log(`SKS yang telah diambil: ${totalSKS}`);
-  console.log(courses);
+  // Mulai Bikin Kartu, tapi ambil dulu bapaknya, kenalkan classList
+
+  const courseCard = document.createElement('li')
+  courseCard.classList.add('course-card')
+  cardParent.append(courseCard)
+
+  const cardTop = document.createElement('div')
+  cardTop.classList.add('course-card-top')
+  courseCard.append(cardTop)
+
+  const courseCode = document.createElement('span')
+  courseCode.classList.add('course-card-code')
+  courseCode.textContent = courses.code
+  cardTop.append(courseCode);
+  const courseCredits = document.createElement('span')
+  courseCredits.classList.add('course-card-credits')
+  courseCredits.textContent = `${courses.credits} SKS` // kita bikin jadi string ${courses.credits}
+  cardTop.append(courseCredits);
+
+  const courseName = document.createElement('h4');
+  courseName.classList.add('course-card-name');
+  courseName.textContent = courses.name;
+  courseCard.append(courseName)
+
+  const cardMeta = document.createElement('div');
+  cardMeta.classList.add('course-card-meta');
+  courseCard.append(cardMeta);
+
+  const courseStatus = document.createElement('span')
+  courseStatus.classList.add('course-card-status');
+  courseStatus.textContent = courses.status;
+  cardMeta.append(courseStatus);
+  // PERLU LISTENER CHECKBOX
+  const courseState = document.createElement('span')
+  courseState.classList.add('course-card-state')
+  courseState.textContent = 'Diambil'
+  cardMeta.append(courseState);
+
+  // PERLU LISTENER TAKE BUTTON
+  const coursePassed = document.createElement('label')
+  coursePassed.classList.add('course-card-passed')
+  courseCard.append(coursePassed);
+
+  // PERLU LISTENER TAKE BUTTON
+  const courseCheckbox = document.createElement('input')
+  courseCheckbox.classList.add('course-card-check')
+  courseCheckbox.type = 'checkbox';
+  coursePassed.append(courseCheckbox);
+  coursePassed.append('Lulus')
+
+  const cardActions = document.createElement('div')
+  cardActions.classList.add('course-card-actions')
+  courseCard.append(cardActions)
+
+  // PERLU LISTENER TAKE BUTTON
+  const takeButton = document.createElement('button')
+  takeButton.classList.add('course-card-take');
+  takeButton.textContent = 'Ambil'
+  cardActions.append(takeButton);
+  const deleteButton = document.createElement('button')
+  deleteButton.classList.add('course-card-delete')
+  deleteButton.textContent = 'Hapus'
+  cardActions.append(deleteButton)
 });
+
+
+
 
 // DETAIL
 const semesterSelect = document.querySelector("#semester-select");
@@ -33,7 +97,12 @@ semesterSelect.addEventListener("change", function () {
   semesterTitle.textContent = `Semester ${semesterSelect.value}`;
 });
 
+
+
+
 // CARD
+const cardParent = document.querySelector('ul')
+
 const cardElement = document.querySelector('.course-card');
 
 const passedChips = document.querySelector('.course-card-state');
