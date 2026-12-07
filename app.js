@@ -34,9 +34,34 @@ semesterSelect.addEventListener("change", function () {
 });
 
 // CARD
+const cardElement = document.querySelector('.course-card');
+
+const passedChips = document.querySelector('.course-card-state');
+const passedCheckbox = document.querySelector('.course-card-check');
 const takeButton = document.querySelector(".course-card-take");
+const deleteButton = document.querySelector('.course-card-delete')
+
 
 takeButton.addEventListener("click", function () {
-  console.log("Tombol ambil di klik");
+  cardElement.classList.toggle('is-taken');
+
+  if (cardElement.classList.contains('is-taken')) {
+    takeButton.textContent = 'Lepas';
+  } else {
+    takeButton.textContent = 'Ambil';
+  }
 });
 
+passedCheckbox.addEventListener('change', function () {
+  if (passedCheckbox.checked) {
+    cardElement.classList.add('is-passed');
+    passedChips.textContent = 'Lulus';
+  } else {
+    cardElement.classList.remove('is-passed');
+    passedChips.textContent = 'Diambil';
+  }
+})
+
+deleteButton.addEventListener('click', function () {
+  console.log('Tombol Hapus diKlik');
+})
