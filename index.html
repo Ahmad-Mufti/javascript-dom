@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Mata Kuliah</title>
+		<link rel="stylesheet" href="styles/course-page.css" />
+		<link rel="stylesheet" href="styles/course-form.css" />
+		<link rel="stylesheet" href="styles/semester-view.css" />
+		<link rel="stylesheet" href="styles/course-card.css" />
+	</head>
+	<body>
+		<main class="course-page">
+			<h1 class="course-page-title">Mata Kuliah</h1>
+
+			<div class="course-page-body">
+				<form class="course-form">
+					<!-- Isi form ditempel di 11.7 -->
+					<label for="course-code">Kode</label>
+					<input id="course-code" type="text" required />
+
+					<label for="course-name">Nama mata kuliah</label>
+					<input id="course-name" type="text" required />
+
+					<label for="course-credits">SKS</label>
+					<input
+						id="course-credits"
+						type="number"
+						min="1"
+						max="6"
+						required
+					/>
+
+					<label for="course-semester">Semester</label>
+					<select id="course-semester">
+						<option value="1">Semester 1</option>
+						<option value="2">Semester 2</option>
+						<option value="3">Semester 3</option>
+						<option value="4">Semester 4</option>
+						<option value="5">Semester 5</option>
+						<option value="6">Semester 6</option>
+						<option value="7">Semester 7</option>
+						<option value="8">Semester 8</option>
+					</select>
+
+					<label for="course-status">Status</label>
+					<select id="course-status">
+						<option value="Wajib">Wajib</option>
+						<option value="Pilihan">Pilihan</option>
+					</select>
+
+					<button type="submit" class="course-form-submit">
+						Tambah
+					</button>
+				</form>
+
+				<div>
+					<div class="semester-bar">
+						<label for="semester-select">Tampilkan</label>
+						<select id="semester-select">
+							<option value="1">Semester 1</option>
+							<option value="2">Semester 2</option>
+							<option value="3">Semester 3</option>
+							<option value="4">Semester 4</option>
+							<option value="5">Semester 5</option>
+							<option value="6">Semester 6</option>
+							<option value="7">Semester 7</option>
+							<option value="8">Semester 8</option>
+						</select>
+					</div>
+
+					<section id="semester-view">
+						<h3>Semester 1</h3>
+						<ul>
+							<li class="course-card">
+								<div class="course-card-top">
+									<span class="course-card-code">MK-01</span>
+									<span class="course-card-credits"
+										>2 SKS</span
+									>
+								</div>
+								<h4 class="course-card-name">Fiqih Ibadah</h4>
+								<div class="course-card-meta">
+									<span class="course-card-status"
+										>Wajib</span
+									>
+									<span class="course-card-state"
+										>Diambil</span
+									>
+								</div>
+								<label class="course-card-passed">
+									<input
+										class="course-card-check"
+										type="checkbox"
+									/>
+									Lulus
+								</label>
+								<div class="course-card-actions">
+									<button
+										type="button"
+										class="course-card-take"
+									>
+										Ambil
+									</button>
+									<button
+										type="button"
+										class="course-card-delete"
+									>
+										Hapus
+									</button>
+								</div>
+							</li>
+						</ul>
+					</section>
+				</div>
+			</div>
+		</main>
+
+		<script src="app.js"></script>
+	</body>
+</html>
