@@ -35,10 +35,6 @@ semesterSelect.addEventListener('change', function(){
     semesterTitle.textContent = `Semester ${semesterSelect.value}`;
 })
 
-takeButton.addEventListener('click', function () {
-  console.log('tombol ambil di klik')
-})
-
 
 
 // DOM;
