@@ -1,5 +1,9 @@
 // DATABASE isinya course dari form, untuk dibikin elemen kartunya, lalu ditampilkan
-const database = [];
+const database = [
+  { code: 'kode-1', name: 'mata-kuliah1', semester: 1, credits: 2, status: 'Wajib', isTaken: true, isPassed: true },
+  { code: 'kode-2', name: 'mata-kuliah2', semester: 1, credits: 2, status: 'Wajib', isTaken: false, isPassed: false },
+  { code: 'kode-3', name: 'mata-kuliah3', semester: 1, credits: 2, status: 'Wajib', isTaken: false, isPassed: false },
+];
 
 
 // FORM
@@ -59,6 +63,13 @@ const deleteButton = document.querySelector('.course-card-delete')
 function createCard(courses) {
   const courseCard = document.createElement('li')
   courseCard.classList.add('course-card')
+  if (courses.isTaken) {
+    courseCard.classList.add('is-taken')
+  }
+  if (courses.isPassed && courseCard.classList.contains('is-taken')) {
+    courseCard.classList.add('is-passed')
+  }
+  
 
   const cardTop = document.createElement('div')
   cardTop.classList.add('course-card-top')
@@ -90,6 +101,9 @@ function createCard(courses) {
   const courseState = document.createElement('span')
   courseState.classList.add('course-card-state')
   courseState.textContent = 'Diambil'
+  if (courses.isPassed) {
+    courseState.textContent = 'Lulus'
+  }
   cardMeta.append(courseState);
 
   // PERLU LISTENER TAKE BUTTON
@@ -101,6 +115,9 @@ function createCard(courses) {
   const courseCheckbox = document.createElement('input')
   courseCheckbox.classList.add('course-card-check')
   courseCheckbox.type = 'checkbox';
+  if (courses.isPassed) {
+    courseCheckbox.checked = true;
+  }
   coursePassed.append(courseCheckbox);
   coursePassed.append('Lulus')
 
@@ -112,6 +129,10 @@ function createCard(courses) {
   const takeButton = document.createElement('button')
   takeButton.classList.add('course-card-take');
   takeButton.textContent = 'Ambil'
+  if (courses.isTaken) {
+    takeButton.textContent = 'Lepas';
+  }
+  
   cardActions.append(takeButton);
   const deleteButton = document.createElement('button')
   deleteButton.classList.add('course-card-delete')
@@ -124,8 +145,10 @@ function createCard(courses) {
   
     if (courseCard.classList.contains('is-taken')) {
       takeButton.textContent = 'Lepas';
+      courses.isTaken = true;
     } else {
       takeButton.textContent = 'Ambil';
+      courses.isTaken = false;
     }
   });
   
@@ -133,9 +156,11 @@ function createCard(courses) {
     if (courseCheckbox.checked) {
       courseCard.classList.add('is-passed');
       courseState.textContent = 'Lulus';
+      courses.isPassed = true
     } else {
       courseCard.classList.remove('is-passed');
       courseState.textContent = 'Diambil';
+      courses.isPassed = false
     }
   })
   
@@ -154,3 +179,9 @@ function showCard(database) {
     cardParent.append(cardElement);
   }
 }
+
+
+
+// INITIALIZATION
+
+showCard(database);
