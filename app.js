@@ -26,9 +26,39 @@ courseForm.addEventListener("submit", function (event) {
   };
 
   database.push(courses);
+
+  showCard(database);
+});
+
+// DETAIL
+const semesterSelect = document.querySelector("#semester-select");
+const semesterTitle = document.querySelector("h3");
+
+semesterSelect.addEventListener("change", function () {
+  console.log(`Semester ${semesterSelect.value}`);
+  semesterTitle.textContent = `Semester ${semesterSelect.value}`;
+});
+
+// CARD
+const cardParent = document.querySelector('ul');
+
+const cardElement = document.querySelector('.course-card');
+
+const passedChips = document.querySelector('.course-card-state');
+const passedCheckbox = document.querySelector('.course-card-check');
+const takeButton = document.querySelector(".course-card-take");
+const deleteButton = document.querySelector('.course-card-delete')
+
+
+
+
+
+
+// FUNCTION HELPER
+
+function createCard(courses) {
   const courseCard = document.createElement('li')
   courseCard.classList.add('course-card')
-  cardParent.append(courseCard);
 
   const cardTop = document.createElement('div')
   cardTop.classList.add('course-card-top')
@@ -88,6 +118,7 @@ courseForm.addEventListener("submit", function (event) {
   deleteButton.textContent = 'Hapus'
   cardActions.append(deleteButton)
 
+
   takeButton.addEventListener("click", function () {
     courseCard.classList.toggle('is-taken');
   
@@ -107,38 +138,19 @@ courseForm.addEventListener("submit", function (event) {
       courseState.textContent = 'Diambil';
     }
   })
-
-  // showCard(database);
-});
-
-// DETAIL
-const semesterSelect = document.querySelector("#semester-select");
-const semesterTitle = document.querySelector("h3");
-
-semesterSelect.addEventListener("change", function () {
-  console.log(`Semester ${semesterSelect.value}`);
-  semesterTitle.textContent = `Semester ${semesterSelect.value}`;
-});
-
-// CARD
-const cardParent = document.querySelector('ul');
-
-
-
-
-// FUNCTION HELPER
-
-// function createCard(courses) {
   
+  deleteButton.addEventListener('click', function () {
+    console.log('Tombol Hapus diKlik');
+  })
 
-//   return courseCard;
-// }
+  return courseCard;
+}
 
-// function showCard(database) {
-//   cardParent.replaceChildren();
+function showCard(database) {
+  cardParent.replaceChildren();
 
-//   for (let i = 0; i < database.length; i++) {
-//     const cardElement = createCard(database[i]);
-//     cardParent.append(cardElement);
-//   }
-// }
+  for (let i = 0; i < database.length; i++) {
+    const cardElement = createCard(database[i]);
+    cardParent.append(cardElement);
+  }
+}
