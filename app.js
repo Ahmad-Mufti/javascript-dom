@@ -165,7 +165,9 @@ function createCard(courses) {
   })
   
   deleteButton.addEventListener('click', function () {
-    console.log('Tombol Hapus diKlik');
+    const indexToDelete = database.indexOf(courses);
+    database.splice(indexToDelete, 1);
+    showCard(database);
   })
 
   return courseCard;
