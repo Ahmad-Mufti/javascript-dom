@@ -1,10 +1,5 @@
 // DATABASE isinya course dari form, untuk dibikin elemen kartunya, lalu ditampilkan
-const database = [
-  { code: 'kode-1', name: 'mata-kuliah1', semester: 1, credits: 2, status: 'Wajib', isTaken: true, isPassed: true },
-  { code: 'kode-2', name: 'mata-kuliah2', semester: 1, credits: 2, status: 'Wajib', isTaken: false, isPassed: false },
-  { code: 'kode-3', name: 'mata-kuliah3', semester: 1, credits: 2, status: 'Wajib', isTaken: false, isPassed: false },
-];
-
+const database = [];
 
 // FORM
 const courseForm = document.querySelector(".course-form");
@@ -31,150 +26,176 @@ courseForm.addEventListener("submit", function (event) {
 
   database.push(courses);
 
-  showCard(database);
+
+  semesterSelect.value = courses.semester;
+  semesterTitle.textContent = `Semester ${semesterSelect.value}`
+
+
+  filteredShowCard()
 });
 
 // DETAIL
 const semesterSelect = document.querySelector("#semester-select");
 const semesterTitle = document.querySelector("h3");
 
+
+const emptyMessage = document.createElement('p');
+emptyMessage.classList.add('course-card-name');
+
+
+const optionAll = document.createElement("option");
+optionAll.textContent = "Lihat semua";
+optionAll.value = "";
+semesterSelect.append(optionAll);
+
+semesterSelect.value = "";
+semesterTitle.textContent = "Semua mata kuliah";
+
 semesterSelect.addEventListener("change", function () {
-  console.log(`Semester ${semesterSelect.value}`);
-  semesterTitle.textContent = `Semester ${semesterSelect.value}`;
+  if (semesterSelect.value) {
+    semesterTitle.textContent = `Semester ${semesterSelect.value}`;
+    filteredShowCard(semesterSelect.value, database)
+  } else {
+    showAllCard(database);
+    semesterTitle.textContent = `Semua mata kuliah`;
+  }
 });
 
 // CARD
-const cardParent = document.querySelector('ul');
-
-const cardElement = document.querySelector('.course-card');
-
-const passedChips = document.querySelector('.course-card-state');
-const passedCheckbox = document.querySelector('.course-card-check');
-const takeButton = document.querySelector(".course-card-take");
-const deleteButton = document.querySelector('.course-card-delete')
-
-
-
-
-
+const cardParent = document.querySelector("ul");
 
 // FUNCTION HELPER
 
 function createCard(courses) {
-  const courseCard = document.createElement('li')
-  courseCard.classList.add('course-card')
+  const courseCard = document.createElement("li");
+  courseCard.classList.add("course-card");
   if (courses.isTaken) {
-    courseCard.classList.add('is-taken')
+    courseCard.classList.add("is-taken");
   }
-  if (courses.isPassed && courseCard.classList.contains('is-taken')) {
-    courseCard.classList.add('is-passed')
+  if (courses.isPassed && courseCard.classList.contains("is-taken")) {
+    courseCard.classList.add("is-passed");
   }
-  
 
-  const cardTop = document.createElement('div')
-  cardTop.classList.add('course-card-top')
-  courseCard.append(cardTop)
+  const cardTop = document.createElement("div");
+  cardTop.classList.add("course-card-top");
+  courseCard.append(cardTop);
 
-  const courseCode = document.createElement('span')
-  courseCode.classList.add('course-card-code')
-  courseCode.textContent = courses.code
+  const courseCode = document.createElement("span");
+  courseCode.classList.add("course-card-code");
+  courseCode.textContent = courses.code;
   cardTop.append(courseCode);
-  const courseCredits = document.createElement('span')
-  courseCredits.classList.add('course-card-credits')
-  courseCredits.textContent = `${courses.credits} SKS` // kita bikin jadi string ${courses.credits}
+  const courseCredits = document.createElement("span");
+  courseCredits.classList.add("course-card-credits");
+  courseCredits.textContent = `${courses.credits} SKS`; // kita bikin jadi string ${courses.credits}
   cardTop.append(courseCredits);
 
-  const courseName = document.createElement('h4');
-  courseName.classList.add('course-card-name');
+  const courseName = document.createElement("h4");
+  courseName.classList.add("course-card-name");
   courseName.textContent = courses.name;
-  courseCard.append(courseName)
+  courseCard.append(courseName);
 
-  const cardMeta = document.createElement('div');
-  cardMeta.classList.add('course-card-meta');
+  const cardMeta = document.createElement("div");
+  cardMeta.classList.add("course-card-meta");
   courseCard.append(cardMeta);
 
-  const courseStatus = document.createElement('span')
-  courseStatus.classList.add('course-card-status');
+  const courseStatus = document.createElement("span");
+  courseStatus.classList.add("course-card-status");
   courseStatus.textContent = courses.status;
   cardMeta.append(courseStatus);
   // PERLU LISTENER CHECKBOX
-  const courseState = document.createElement('span')
-  courseState.classList.add('course-card-state')
-  courseState.textContent = 'Diambil'
+  const courseState = document.createElement("span");
+  courseState.classList.add("course-card-state");
+  courseState.textContent = "Diambil";
   if (courses.isPassed) {
-    courseState.textContent = 'Lulus'
+    courseState.textContent = "Lulus";
   }
   cardMeta.append(courseState);
 
   // PERLU LISTENER TAKE BUTTON
-  const coursePassed = document.createElement('label')
-  coursePassed.classList.add('course-card-passed')
+  const coursePassed = document.createElement("label");
+  coursePassed.classList.add("course-card-passed");
   courseCard.append(coursePassed);
 
   // PERLU LISTENER TAKE BUTTON
-  const courseCheckbox = document.createElement('input')
-  courseCheckbox.classList.add('course-card-check')
-  courseCheckbox.type = 'checkbox';
+  const courseCheckbox = document.createElement("input");
+  courseCheckbox.classList.add("course-card-check");
+  courseCheckbox.type = "checkbox";
   if (courses.isPassed) {
     courseCheckbox.checked = true;
   }
   coursePassed.append(courseCheckbox);
-  coursePassed.append('Lulus')
+  coursePassed.append("Lulus");
 
-  const cardActions = document.createElement('div')
-  cardActions.classList.add('course-card-actions')
-  courseCard.append(cardActions)
+  const cardActions = document.createElement("div");
+  cardActions.classList.add("course-card-actions");
+  courseCard.append(cardActions);
 
   // PERLU LISTENER TAKE BUTTON
-  const takeButton = document.createElement('button')
-  takeButton.classList.add('course-card-take');
-  takeButton.textContent = 'Ambil'
+  const takeButton = document.createElement("button");
+  takeButton.classList.add("course-card-take");
+  takeButton.textContent = "Ambil";
   if (courses.isTaken) {
-    takeButton.textContent = 'Lepas';
+    takeButton.textContent = "Lepas";
   }
-  
-  cardActions.append(takeButton);
-  const deleteButton = document.createElement('button')
-  deleteButton.classList.add('course-card-delete')
-  deleteButton.textContent = 'Hapus'
-  cardActions.append(deleteButton)
 
+  cardActions.append(takeButton);
+  const deleteButton = document.createElement("button");
+  deleteButton.classList.add("course-card-delete");
+  deleteButton.textContent = "Hapus";
+  cardActions.append(deleteButton);
 
   takeButton.addEventListener("click", function () {
-    courseCard.classList.toggle('is-taken');
-  
-    if (courseCard.classList.contains('is-taken')) {
-      takeButton.textContent = 'Lepas';
+    courseCard.classList.toggle("is-taken");
+
+    if (courseCard.classList.contains("is-taken")) {
+      takeButton.textContent = "Lepas";
       courses.isTaken = true;
     } else {
-      takeButton.textContent = 'Ambil';
+      takeButton.textContent = "Ambil";
       courses.isTaken = false;
     }
   });
-  
-  courseCheckbox.addEventListener('change', function () {
+
+  courseCheckbox.addEventListener("change", function () {
     if (courseCheckbox.checked) {
-      courseCard.classList.add('is-passed');
-      courseState.textContent = 'Lulus';
-      courses.isPassed = true
+      courseCard.classList.add("is-passed");
+      courseState.textContent = "Lulus";
+      courses.isPassed = true;
     } else {
-      courseCard.classList.remove('is-passed');
-      courseState.textContent = 'Diambil';
-      courses.isPassed = false
+      courseCard.classList.remove("is-passed");
+      courseState.textContent = "Diambil";
+      courses.isPassed = false;
     }
-  })
-  
-  deleteButton.addEventListener('click', function () {
+  });
+
+  deleteButton.addEventListener("click", function () {
     const indexToDelete = database.indexOf(courses);
     database.splice(indexToDelete, 1);
-    showCard(database);
-  })
+
+    if (semesterSelect.value) {
+      filteredShowCard()
+    } else {
+      showAllCard();
+    }
+
+    // semesterSelect.value ? filteredShowCard() : showAllCard()
+  });
 
   return courseCard;
 }
 
 function showCard(database) {
   cardParent.replaceChildren();
+
+  if (database.length === 0) {
+    if (semesterSelect.value) {
+      emptyMessage.textContent = `Mata kuliah semester ${semesterSelect.value} kosong`
+      cardParent.append(emptyMessage);
+    } else {
+      emptyMessage.textContent = 'Mata kuliah kosong';
+      cardParent.append(emptyMessage);
+    }
+  }
 
   for (let i = 0; i < database.length; i++) {
     const cardElement = createCard(database[i]);
@@ -183,7 +204,18 @@ function showCard(database) {
 }
 
 
+function filteredShowCard() {
+  const filteredCourses = database.filter((item) => item.semester === Number(semesterSelect.value))
+  showCard(filteredCourses);
+}
+
+function showAllCard() {
+  database.sort((a, b) => a.semester - b.semester);
+  database.sort((a, b) => a.name - b.name)
+  showCard(database);
+}
+
+
 
 // INITIALIZATION
-
-showCard(database);
+showAllCard(database);
