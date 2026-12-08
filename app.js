@@ -1,3 +1,7 @@
+// DATABASE isinya course dari form, untuk dibikin elemen kartunya, lalu ditampilkan
+const database = [];
+
+
 // FORM
 const courseForm = document.querySelector(".course-form");
 
@@ -9,6 +13,7 @@ const statusInput = document.querySelector("#course-status");
 
 courseForm.addEventListener("submit", function (event) {
   event.preventDefault();
+  console.log("form-terkirim");
 
   const courses = {
     code: codeInput.value,
@@ -17,14 +22,13 @@ courseForm.addEventListener("submit", function (event) {
     semester: Number(semesterInput.value),
     status: statusInput.value,
     isTaken: false,
-    isPassed: false
+    isPassed: false,
   };
 
-  // Mulai Bikin Kartu, tapi ambil dulu bapaknya, kenalkan classList
-
+  database.push(courses);
   const courseCard = document.createElement('li')
   courseCard.classList.add('course-card')
-  cardParent.append(courseCard)
+  cardParent.append(courseCard);
 
   const cardTop = document.createElement('div')
   cardTop.classList.add('course-card-top')
@@ -83,10 +87,29 @@ courseForm.addEventListener("submit", function (event) {
   deleteButton.classList.add('course-card-delete')
   deleteButton.textContent = 'Hapus'
   cardActions.append(deleteButton)
+
+  takeButton.addEventListener("click", function () {
+    courseCard.classList.toggle('is-taken');
+  
+    if (courseCard.classList.contains('is-taken')) {
+      takeButton.textContent = 'Lepas';
+    } else {
+      takeButton.textContent = 'Ambil';
+    }
+  });
+  
+  courseCheckbox.addEventListener('change', function () {
+    if (courseCheckbox.checked) {
+      courseCard.classList.add('is-passed');
+      courseState.textContent = 'Lulus';
+    } else {
+      courseCard.classList.remove('is-passed');
+      courseState.textContent = 'Diambil';
+    }
+  })
+
+  // showCard(database);
 });
-
-
-
 
 // DETAIL
 const semesterSelect = document.querySelector("#semester-select");
@@ -97,40 +120,25 @@ semesterSelect.addEventListener("change", function () {
   semesterTitle.textContent = `Semester ${semesterSelect.value}`;
 });
 
-
-
-
 // CARD
-const cardParent = document.querySelector('ul')
-
-const cardElement = document.querySelector('.course-card');
-
-const passedChips = document.querySelector('.course-card-state');
-const passedCheckbox = document.querySelector('.course-card-check');
-const takeButton = document.querySelector(".course-card-take");
-const deleteButton = document.querySelector('.course-card-delete')
+const cardParent = document.querySelector('ul');
 
 
-takeButton.addEventListener("click", function () {
-  cardElement.classList.toggle('is-taken');
 
-  if (cardElement.classList.contains('is-taken')) {
-    takeButton.textContent = 'Lepas';
-  } else {
-    takeButton.textContent = 'Ambil';
-  }
-});
 
-passedCheckbox.addEventListener('change', function () {
-  if (passedCheckbox.checked) {
-    cardElement.classList.add('is-passed');
-    passedChips.textContent = 'Lulus';
-  } else {
-    cardElement.classList.remove('is-passed');
-    passedChips.textContent = 'Diambil';
-  }
-})
+// FUNCTION HELPER
 
-deleteButton.addEventListener('click', function () {
-  console.log('Tombol Hapus diKlik');
-})
+// function createCard(courses) {
+  
+
+//   return courseCard;
+// }
+
+// function showCard(database) {
+//   cardParent.replaceChildren();
+
+//   for (let i = 0; i < database.length; i++) {
+//     const cardElement = createCard(database[i]);
+//     cardParent.append(cardElement);
+//   }
+// }
