@@ -207,4 +207,7 @@ function showCard(database) {
 
 
 // INITIALIZATION (TAMPILAN FRESH)
+
+semesterSelect.value = ''
+semesterTitle.textContent = 'Semua mata kuliah'
 showCard(database);
